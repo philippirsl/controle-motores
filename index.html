@@ -3,18 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Controle de Equipamentos</title>
-
     <link rel="stylesheet" href="style.css">
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
 
 <header class="topo">
-    <div>
+    <div class="topo-inner">
         <h1>Controle de Equipamentos</h1>
         <p>Gestão industrial</p>
     </div>
@@ -25,135 +22,86 @@
     <!-- =========================
          TELA INICIAL
     ========================== -->
-
     <section id="telaHome" class="tela ativa">
-
         <div class="home-container">
-
-            <button class="menu-card" onclick="abrirCadastro()">
+            <button type="button" class="menu-card" onclick="abrirCadastro()">
                 <div class="menu-icon">+</div>
-
                 <div>
                     <strong>Cadastrar equipamento</strong>
                     <span>Adicionar motor, redutor ou outro equipamento</span>
                 </div>
             </button>
 
-            <button class="menu-card" onclick="abrirConsulta()">
+            <button type="button" class="menu-card" onclick="abrirConsulta()">
                 <div class="menu-icon">⌕</div>
-
                 <div>
                     <strong>Consultar equipamentos</strong>
                     <span>Pesquisar e visualizar equipamentos cadastrados</span>
                 </div>
             </button>
-
         </div>
-
     </section>
 
 
     <!-- =========================
          TELA CADASTRO
     ========================== -->
-
     <section id="telaCadastro" class="tela">
-
         <div class="barra-tela">
-
-            <button class="btn-voltar" onclick="voltarHome()">←</button>
-
+            <button type="button" class="btn-voltar" onclick="voltarHome()" aria-label="Voltar para tela inicial">←</button>
             <div>
                 <h2>Cadastrar equipamento</h2>
                 <p>Informe os dados do equipamento</p>
             </div>
-
         </div>
 
-
         <div class="card">
-
             <div class="campo">
-
-                <label>Nome do equipamento *</label>
-
+                <label for="nome">Nome do equipamento <span class="obrigatorio">*</span></label>
                 <input
                     type="text"
                     id="nome"
                     placeholder="Ex.: Motor Extrusora 01"
+                    required
                 >
-
             </div>
 
-
             <div class="campo">
-
-                <label>Local de instalação *</label>
-
+                <label for="local">Local de instalação <span class="obrigatorio">*</span></label>
                 <input
                     type="text"
                     id="local"
                     placeholder="Ex.: Laminador 01"
+                    required
                 >
-
             </div>
-
 
             <div class="campo">
-
-                <label>Tipo *</label>
-
-                <select id="tipo">
-
+                <label for="tipo">Tipo <span class="obrigatorio">*</span></label>
+                <select id="tipo" required>
                     <option value="">Selecione</option>
-
-                    <option value="Motor elétrico">
-                        Motor elétrico
-                    </option>
-
-                    <option value="Redutor">
-                        Redutor
-                    </option>
-
-                    <option value="Outro">
-                        Outro
-                    </option>
-
+                    <option value="Motor elétrico">Motor elétrico</option>
+                    <option value="Redutor">Redutor</option>
+                    <option value="Outro">Outro</option>
                 </select>
-
             </div>
-
         </div>
-
 
         <!-- =========================
              FOTO DA PLACA
         ========================== -->
-
         <div class="card">
-
             <h3>Foto da placa</h3>
 
             <div class="foto-botoes">
-
-                <button
-                    type="button"
-                    class="btn-secundario"
-                    id="btnCamera"
-                >
+                <button type="button" class="btn-secundario" id="btnCamera">
                     Tirar foto
                 </button>
 
-                <button
-                    type="button"
-                    class="btn-secundario"
-                    id="btnGaleria"
-                >
+                <button type="button" class="btn-secundario" id="btnGaleria">
                     Escolher da galeria
                 </button>
-
             </div>
-
 
             <input
                 type="file"
@@ -163,7 +111,6 @@
                 hidden
             >
 
-
             <input
                 type="file"
                 id="fotoGaleria"
@@ -171,346 +118,179 @@
                 hidden
             >
 
-
-            <div
-                id="previewContainer"
-                class="preview-container oculto"
-            >
-
+            <div id="previewContainer" class="preview-container oculto">
                 <img
                     id="previewFoto"
                     class="preview-foto"
-                    alt="Foto da placa"
+                    alt="Pré-visualização da foto da placa"
                 >
-
             </div>
 
-
-            <div
-                id="ocrStatus"
-                class="ocr-status oculto"
-            ></div>
-
+            <div id="ocrStatus" class="ocr-status oculto" role="status" aria-live="polite"></div>
         </div>
-
 
         <!-- =========================
              DADOS ENCONTRADOS
         ========================== -->
-
         <div class="card">
-
             <h3>Dados encontrados</h3>
-
             <p class="ajuda">
                 Confira os dados identificados pela leitura da placa antes de salvar.
             </p>
 
-
             <div class="grid">
-
                 <div class="campo">
-
-                    <label>Fabricante</label>
-
-                    <input
-                        type="text"
-                        id="fabricante"
-                    >
-
+                    <label for="fabricante">Fabricante</label>
+                    <input type="text" id="fabricante">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Modelo</label>
-
-                    <input
-                        type="text"
-                        id="modelo"
-                    >
-
+                    <label for="modelo">Modelo</label>
+                    <input type="text" id="modelo">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Potência (CV)</label>
-
-                    <input
-                        type="number"
-                        step="0.01"
-                        id="potencia_cv"
-                    >
-
+                    <label for="potencia_cv">Potência (CV)</label>
+                    <input type="number" step="0.01" inputmode="decimal" id="potencia_cv">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Tensão</label>
-
-                    <input
-                        type="text"
-                        id="tensao"
-                    >
-
+                    <label for="tensao">Tensão</label>
+                    <input type="text" id="tensao">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Corrente (A)</label>
-
-                    <input
-                        type="number"
-                        step="0.01"
-                        id="corrente_a"
-                    >
-
+                    <label for="corrente_a">Corrente (A)</label>
+                    <input type="number" step="0.01" inputmode="decimal" id="corrente_a">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Rotação (RPM)</label>
-
-                    <input
-                        type="number"
-                        id="rotacao_rpm"
-                    >
-
+                    <label for="rotacao_rpm">Rotação (RPM)</label>
+                    <input type="number" inputmode="numeric" id="rotacao_rpm">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Frequência (Hz)</label>
-
-                    <input
-                        type="number"
-                        step="0.01"
-                        id="frequencia_hz"
-                    >
-
+                    <label for="frequencia_hz">Frequência (Hz)</label>
+                    <input type="number" step="0.01" inputmode="decimal" id="frequencia_hz">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Número de série</label>
-
-                    <input
-                        type="text"
-                        id="numero_serie"
-                    >
-
+                    <label for="numero_serie">Número de série</label>
+                    <input type="text" id="numero_serie">
                 </div>
-
             </div>
-
 
             <!-- =========================
                  REDUTOR
             ========================== -->
-
-            <div
-                id="camposRedutor"
-                class="redutor-box oculto"
-            >
-
+            <div id="camposRedutor" class="redutor-box oculto">
                 <h3>Dados do redutor</h3>
 
                 <div class="grid">
-
                     <div class="campo">
-
-                        <label>Relação</label>
-
-                        <input
-                            type="text"
-                            id="relacao"
-                        >
-
+                        <label for="relacao">Relação</label>
+                        <input type="text" id="relacao">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Rotação entrada (RPM)</label>
-
-                        <input
-                            type="number"
-                            id="rotacao_entrada_rpm"
-                        >
-
+                        <label for="rotacao_entrada_rpm">Rotação entrada (RPM)</label>
+                        <input type="number" inputmode="numeric" id="rotacao_entrada_rpm">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Rotação saída (RPM)</label>
-
-                        <input
-                            type="number"
-                            id="rotacao_saida_rpm"
-                        >
-
+                        <label for="rotacao_saida_rpm">Rotação saída (RPM)</label>
+                        <input type="number" inputmode="numeric" id="rotacao_saida_rpm">
                     </div>
-
                 </div>
-
             </div>
 
-
-            <div class="campo">
-
-                <label>Observações</label>
-
+            <div class="campo campo-observacoes">
+                <label for="observacoes">Observações</label>
                 <textarea
                     id="observacoes"
                     rows="4"
                     placeholder="Informações adicionais..."
                 ></textarea>
-
             </div>
-
         </div>
 
-
-        <button
-            id="btnSalvar"
-            class="btn-principal"
-        >
+        <button type="button" id="btnSalvar" class="btn-principal">
             Salvar equipamento
         </button>
-
     </section>
 
 
     <!-- =========================
          TELA CONSULTA
     ========================== -->
-
     <section id="telaConsulta" class="tela">
-
         <div class="barra-tela">
-
-            <button
-                class="btn-voltar"
-                onclick="voltarHome()"
-            >
-                ←
-            </button>
-
+            <button type="button" class="btn-voltar" onclick="voltarHome()" aria-label="Voltar para tela inicial">←</button>
             <div>
                 <h2>Equipamentos</h2>
                 <p>Consulta do patrimônio industrial</p>
             </div>
-
         </div>
 
-
         <div class="card">
-
+            <label for="busca" class="sr-only">Pesquisar equipamento</label>
             <input
                 type="search"
                 id="busca"
                 class="busca"
-                placeholder="Pesquisar equipamento..."
+                placeholder="Pesquisar equipamento por nome, local ou série..."
             >
 
-
             <div class="filtros">
-
-                <button
-                    class="filtro ativo"
-                    data-filtro="todos"
-                >
+                <button type="button" class="filtro ativo" data-filtro="todos">
                     Todos
                 </button>
-
-                <button
-                    class="filtro"
-                    data-filtro="motor"
-                >
+                <button type="button" class="filtro" data-filtro="motor">
                     Motores
                 </button>
-
-                <button
-                    class="filtro"
-                    data-filtro="redutor"
-                >
+                <button type="button" class="filtro" data-filtro="redutor">
                     Redutores
                 </button>
-
+                <button type="button" class="filtro" data-filtro="outro">
+                    Outros
+                </button>
             </div>
-
         </div>
 
-
         <div id="listaEquipamentos"></div>
-
     </section>
 
 
     <!-- =========================
          TELA DETALHES
     ========================== -->
-
     <section id="telaDetalhes" class="tela">
-
         <div class="barra-tela">
-
-            <button
-                class="btn-voltar"
-                onclick="voltarConsulta()"
-            >
-                ←
-            </button>
-
+            <button type="button" class="btn-voltar" onclick="voltarConsulta()" aria-label="Voltar para lista de equipamentos">←</button>
             <div>
                 <h2>Equipamento</h2>
                 <p>Detalhes do equipamento</p>
             </div>
-
         </div>
-
 
         <!-- =========================
              MODO VISUALIZAÇÃO
         ========================== -->
-
         <div id="modoVisualizacao">
-
             <div class="card">
-
                 <div class="detalhe-header">
-
                     <div>
-
                         <h2 id="detNome"></h2>
-
-                        <p id="detLocal"></p>
-
+                        <p id="detLocal" class="detalhe-local"></p>
                     </div>
-
-                    <span
-                        id="detTipo"
-                        class="badge"
-                    ></span>
-
+                    <span id="detTipo" class="badge"></span>
                 </div>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Dados técnicos</h3>
 
                 <div class="detalhes-grid">
-
                     <div>
                         <span>Fabricante</span>
                         <strong id="detFabricante">-</strong>
@@ -551,370 +331,189 @@
                         <strong id="detSerie">-</strong>
                     </div>
 
-
-                    <div
-                        id="detRedutorBox"
-                        class="detalhes-redutor"
-                    >
-
-                        <span>Relação</span>
-                        <strong id="detRelacao">-</strong>
-
-                        <span>Rotação entrada</span>
-                        <strong id="detEntrada">-</strong>
-
-                        <span>Rotação saída</span>
-                        <strong id="detSaida">-</strong>
-
+                    <div id="detRedutorBox" class="detalhes-redutor">
+                        <div>
+                            <span>Relação</span>
+                            <strong id="detRelacao">-</strong>
+                        </div>
+                        <div>
+                            <span>Rotação entrada</span>
+                            <strong id="detEntrada">-</strong>
+                        </div>
+                        <div>
+                            <span>Rotação saída</span>
+                            <strong id="detSaida">-</strong>
+                        </div>
                     </div>
-
                 </div>
-
             </div>
 
-
             <!-- FOTO -->
-
             <div class="card">
-
                 <h3>Foto da placa</h3>
-
                 <div id="detFotoContainer">
-
                     <img
                         id="detFoto"
                         class="foto-detalhe"
                         alt="Placa do equipamento"
                     >
-
-                    <p
-                        id="semFoto"
-                        class="sem-foto"
-                    >
+                    <p id="semFoto" class="sem-foto">
                         Nenhuma foto cadastrada.
                     </p>
-
                 </div>
-
             </div>
-
 
             <!-- OBSERVAÇÕES -->
-
             <div class="card">
-
                 <h3>Observações</h3>
-
-                <p
-                    id="detObservacoes"
-                    class="observacoes"
-                >
-                    -
-                </p>
-
+                <p id="detObservacoes" class="observacoes">-</p>
             </div>
-
 
             <div class="acoes-detalhes">
-
-                <button
-                    class="btn-principal"
-                    onclick="ativarEdicao()"
-                >
+                <button type="button" class="btn-principal" onclick="ativarEdicao()">
                     Alterar informações
                 </button>
-
-                <button
-                    class="btn-excluir"
-                    onclick="excluirEquipamento()"
-                >
+                <button type="button" class="btn-excluir" onclick="excluirEquipamento()">
                     Excluir equipamento
                 </button>
-
             </div>
-
         </div>
-
 
         <!-- =========================
              MODO EDIÇÃO
         ========================== -->
-
-        <div
-            id="modoEdicao"
-            class="oculto"
-        >
-
+        <div id="modoEdicao" class="oculto">
             <div class="card">
-
                 <h3>Alterar equipamento</h3>
 
                 <div class="campo">
-
-                    <label>Nome</label>
-
-                    <input id="editNome">
-
+                    <label for="editNome">Nome</label>
+                    <input type="text" id="editNome">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Local de instalação</label>
-
-                    <input id="editLocal">
-
+                    <label for="editLocal">Local de instalação</label>
+                    <input type="text" id="editLocal">
                 </div>
 
-
                 <div class="campo">
-
-                    <label>Tipo</label>
-
+                    <label for="editTipo">Tipo</label>
                     <select id="editTipo">
-
-                        <option value="Motor elétrico">
-                            Motor elétrico
-                        </option>
-
-                        <option value="Redutor">
-                            Redutor
-                        </option>
-
-                        <option value="Outro">
-                            Outro
-                        </option>
-
+                        <option value="Motor elétrico">Motor elétrico</option>
+                        <option value="Redutor">Redutor</option>
+                        <option value="Outro">Outro</option>
                     </select>
-
                 </div>
-
             </div>
 
-
             <div class="card">
-
                 <h3>Dados técnicos</h3>
 
                 <div class="grid">
-
                     <div class="campo">
-
-                        <label>Fabricante</label>
-
-                        <input id="editFabricante">
-
+                        <label for="editFabricante">Fabricante</label>
+                        <input type="text" id="editFabricante">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Modelo</label>
-
-                        <input id="editModelo">
-
+                        <label for="editModelo">Modelo</label>
+                        <input type="text" id="editModelo">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Potência (CV)</label>
-
-                        <input
-                            type="number"
-                            step="0.01"
-                            id="editPotencia"
-                        >
-
+                        <label for="editPotencia">Potência (CV)</label>
+                        <input type="number" step="0.01" inputmode="decimal" id="editPotencia">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Tensão</label>
-
-                        <input id="editTensao">
-
+                        <label for="editTensao">Tensão</label>
+                        <input type="text" id="editTensao">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Corrente (A)</label>
-
-                        <input
-                            type="number"
-                            step="0.01"
-                            id="editCorrente"
-                        >
-
+                        <label for="editCorrente">Corrente (A)</label>
+                        <input type="number" step="0.01" inputmode="decimal" id="editCorrente">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Rotação (RPM)</label>
-
-                        <input
-                            type="number"
-                            id="editRotacao"
-                        >
-
+                        <label for="editRotacao">Rotação (RPM)</label>
+                        <input type="number" inputmode="numeric" id="editRotacao">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Frequência (Hz)</label>
-
-                        <input
-                            type="number"
-                            step="0.01"
-                            id="editFrequencia"
-                        >
-
+                        <label for="editFrequencia">Frequência (Hz)</label>
+                        <input type="number" step="0.01" inputmode="decimal" id="editFrequencia">
                     </div>
 
-
                     <div class="campo">
-
-                        <label>Número de série</label>
-
-                        <input id="editSerie">
-
+                        <label for="editSerie">Número de série</label>
+                        <input type="text" id="editSerie">
                     </div>
-
                 </div>
 
-
-                <div
-                    id="editRedutorBox"
-                    class="redutor-box"
-                >
-
+                <div id="editRedutorBox" class="redutor-box">
                     <h3>Dados do redutor</h3>
 
                     <div class="grid">
-
                         <div class="campo">
-
-                            <label>Relação</label>
-
-                            <input id="editRelacao">
-
+                            <label for="editRelacao">Relação</label>
+                            <input type="text" id="editRelacao">
                         </div>
 
-
                         <div class="campo">
-
-                            <label>Rotação entrada</label>
-
-                            <input
-                                type="number"
-                                id="editEntrada"
-                            >
-
+                            <label for="editEntrada">Rotação entrada (RPM)</label>
+                            <input type="number" inputmode="numeric" id="editEntrada">
                         </div>
 
-
                         <div class="campo">
-
-                            <label>Rotação saída</label>
-
-                            <input
-                                type="number"
-                                id="editSaida"
-                            >
-
+                            <label for="editSaida">Rotação saída (RPM)</label>
+                            <input type="number" inputmode="numeric" id="editSaida">
                         </div>
-
                     </div>
-
                 </div>
 
-
-                <div class="campo">
-
-                    <label>Observações</label>
-
-                    <textarea
-                        id="editObservacoes"
-                        rows="4"
-                    ></textarea>
-
+                <div class="campo campo-observacoes">
+                    <label for="editObservacoes">Observações</label>
+                    <textarea id="editObservacoes" rows="4"></textarea>
                 </div>
-
             </div>
 
-
             <!-- TROCA DE FOTO -->
-
             <div class="card">
-
                 <h3>Foto da placa</h3>
-
                 <p class="ajuda">
                     Se quiser substituir a foto atual, escolha uma nova.
                 </p>
 
                 <div class="foto-botoes">
-
-                    <button
-                        type="button"
-                        class="btn-secundario"
-                        onclick="selecionarFotoEdicao()"
-                    >
+                    <button type="button" class="btn-secundario" onclick="selecionarFotoEdicao()">
                         Escolher nova foto
                     </button>
-
                 </div>
 
-                <input
-                    type="file"
-                    id="editFoto"
-                    accept="image/*"
-                    hidden
-                >
+                <input type="file" id="editFoto" accept="image/*" hidden>
 
                 <img
                     id="editPreviewFoto"
                     class="preview-foto oculto"
-                    alt="Nova foto"
+                    alt="Pré-visualização da nova foto"
                 >
-
             </div>
-
 
             <div class="acoes-detalhes">
-
-                <button
-                    class="btn-principal"
-                    onclick="salvarAlteracoes()"
-                >
+                <button type="button" class="btn-principal" onclick="salvarAlteracoes()">
                     Salvar alterações
                 </button>
-
-                <button
-                    class="btn-cancelar"
-                    onclick="cancelarEdicao()"
-                >
+                <button type="button" class="btn-cancelar" onclick="cancelarEdicao()">
                     Cancelar
                 </button>
-
             </div>
-
         </div>
-
     </section>
 
 </main>
 
-
-<div
-    id="mensagem"
-    class="mensagem"
-></div>
-
+<div id="mensagem" class="mensagem" role="status" aria-live="polite"></div>
 
 <script src="app.js"></script>
 
